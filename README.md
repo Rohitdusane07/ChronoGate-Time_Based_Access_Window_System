@@ -84,7 +84,10 @@ git branch -a
 
 
 
-
+JWT_SECRET field):
+  
+powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 
 
