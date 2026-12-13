@@ -1,0 +1,120 @@
+/* ============ ChronoGate Theme System ============ */
+
+:root {
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- DARK (default): pure midnight blue (#020617) ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #020617;
+  --bg-soft: #020617;
+  --sidebar: #020617;
+  --card: rgba(2, 6, 23, 0.92);
+  --card-hover: rgba(15, 23, 42, 0.96);
+  --card-solid: #060d21;
+  --elevated: #040a1c;
+  --border: rgba(30, 58, 138, 0.35);
+  --border-strong: rgba(30, 64, 175, 0.52);
+  --inner-highlight: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+  --glow: 0 0 0 1px rgba(30, 58, 138, 0.55), 0 16px 40px rgba(2, 6, 23, 0.9);
+  --text: #eef2ff;
+  --text-soft: #94a3b8;
+  --text-faint: #64748b;
+  --primary: #172554;
+  --primary-soft: rgba(23, 37, 84, 0.45);
+  --primary-border: rgba(59, 130, 246, 0.35);
+  --secondary: #1e3a8a;
+  --secondary-soft: rgba(30, 58, 138, 0.32);
+  --accent-bright: #93c5fd;
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.16);
+  --violet: #6366f1;
+  --violet-soft: rgba(99, 102, 241, 0.2);
+  --shadow-card: 0 14px 36px rgba(2, 6, 23, 0.85);
+  --shadow-pop: 0 28px 64px rgba(2, 6, 23, 0.95);
+  --topbar-bg: rgba(2, 6, 23, 0.92);
+  --input-bg: #020617;
+  --skeleton: linear-gradient(90deg, rgba(23, 37, 84, 0.25) 25%, rgba(30, 58, 138, 0.45) 50%, rgba(23, 37, 84, 0.25) 75%);
+  --grid-line: rgba(30, 58, 138, 0.12);
+  --hero-glow: radial-gradient(950px 440px at 80% -10%, rgba(15, 23, 42, 0.6), transparent 62%),
+    radial-gradient(750px 400px at 10% 110%, rgba(23, 37, 84, 0.35), transparent 60%);
+}
+
+/* ---------- LIGHT: modern colorful SaaS ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7fe;
+  --bg-soft: #eaeffb;
+  --sidebar: rgba(255, 255, 255, 0.94);
+  --card: rgba(255, 255, 255, 0.92);
+  --card-hover: #f8faff;
+  --card-solid: #f1f5fd;
+  --elevated: #ffffff;
+  --border: rgba(30, 41, 89, 0.09);
+  --border-strong: rgba(30, 41, 89, 0.16);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glow: 0 0 0 1px rgba(37, 99, 235, 0.14), 0 12px 32px rgba(30, 41, 89, 0.09);
+  --text: #0f172a;
+  --text-soft: #475569;
+  --text-faint: #7c8aa6;
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, 0.1);
+  --primary-border: rgba(37, 99, 235, 0.35);
+  --secondary: #0891b2;
+  --secondary-soft: rgba(8, 145, 178, 0.11);
+  --accent-bright: #1e40af;
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.11);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.11);
+  --violet: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.11);
+  --shadow-card: 0 8px 24px rgba(30, 41, 89, 0.06);
+  --shadow-pop: 0 24px 60px rgba(30, 41, 89, 0.16);
+  --topbar-bg: rgba(244, 247, 254, 0.8);
+  --input-bg: #ffffff;
+  --skeleton: linear-gradient(90deg, rgba(30, 41, 89, 0.05) 25%, rgba(30, 41, 89, 0.12) 50%, rgba(30, 41, 89, 0.05) 75%);
+  --grid-line: rgba(37, 99, 235, 0.06);
+  --hero-glow: radial-gradient(950px 440px at 78% -10%, rgba(124, 58, 237, 0.1), transparent 60%),
+    radial-gradient(750px 400px at 10% 108%, rgba(37, 99, 235, 0.09), transparent 60%);
+}
+
+/* ---------- Charts (Recharts) ---------- */
+.chart-tooltip {
+  background: var(--elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-pop);
+  font-size: 12.5px;
+  color: var(--text);
+}
+.chart-tooltip .tip-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.chart-tooltip .tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  color: var(--text-soft);
+}
+.chart-tooltip .tip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
