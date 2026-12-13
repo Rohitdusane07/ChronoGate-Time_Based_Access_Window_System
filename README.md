@@ -244,14 +244,16 @@ On first startup against an empty database, the backend initializes the default 
 
 ## Live Frontend and Backend Links
 
+- **Live Frontend (Vercel)**: [https://chronogate-zeta.vercel.app](https://chronogate-zeta.vercel.app)
+- **Live Backend API (Render)**: [https://chronogate-time-based-access-window.onrender.com](https://chronogate-time-based-access-window.onrender.com)
+- **Live Backend Health Check**: [https://chronogate-time-based-access-window.onrender.com/api/health](https://chronogate-time-based-access-window.onrender.com/api/health)
 - **GitHub Repository**: [https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System](https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System)
 - **Local Frontend (React + Vite)**: `http://127.0.0.1:5173/` (or `http://localhost:5173/`)
 - **Local Backend API (Express)**: `http://localhost:5000/`
-- **Backend Health Check**: `http://localhost:5000/api/health`
 
 ### Production Deployment (Render + Vercel)
-- **Backend (Render)**: Root Directory `backend`, Build `npm install`, Start `npm start`, Environment Variables `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL`, `NODE_ENV=production`.
-- **Frontend (Vercel)**: Root Directory `project` (uses `project/vercel.json` for SPA routing), Build `npm run build`, Output `dist`, Environment Variable `VITE_API_URL=<your-render-url>`.
+- **Backend (Render)**: Root Directory `backend`, Build `npm install`, Start `npm start`, Environment Variables `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://chronogate-zeta.vercel.app`, `NODE_ENV=production`.
+- **Frontend (Vercel)**: Root Directory `project` (uses `project/vercel.json` for SPA routing), Build `npm run build`, Output `dist`, Environment Variable `VITE_API_URL=https://chronogate-time-based-access-window.onrender.com`.
 
 ---
 
