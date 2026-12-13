@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, API_BASE } from '@/api/client';
+import { api, API_BASE, getAuthToken } from '@/api/client';
 import { useAuth } from '@/context/AuthContext';
 
 const AppDataContext = createContext(null);
@@ -92,7 +92,11 @@ export function AppDataProvider({ children }) {
   useEffect(() => {
     if (!user) return undefined;
 
-    const es = new EventSource(`${API_BASE}/api/events`, { withCredentials: true });
+    const token = getAuthToken();
+    const eventsUrl = token
+      ? `${API_BASE}/api/events?token=${encodeURIComponent(token)}`
+      : `${API_BASE}/api/events`;
+    const es = new EventSource(eventsUrl, { withCredentials: true });
     const onRealtimeUpdate = (evt) => {
       try {
         const parsed = JSON.parse(evt.data);

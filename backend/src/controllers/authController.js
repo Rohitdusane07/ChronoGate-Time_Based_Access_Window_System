@@ -1,7 +1,6 @@
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
-import { signToken, getCookieOptions } from '../middleware/auth.js';
-import { env } from '../config/env.js';
+import { signToken, getCookieOptions, useCrossSiteCookie } from '../middleware/auth.js';
 import { recordAccessLog } from '../services/auditService.js';
 import { emitToAdmins } from '../services/realtimeService.js';
 import { getClientIp } from '../utils/ip.js';
@@ -112,6 +111,7 @@ export async function login(req, res, next) {
 
     res.json({
       ok: true,
+      token,
       user: user.toSafeObject(),
       serverTime: Date.now(),
     });
@@ -133,11 +133,11 @@ export async function logout(req, res, next) {
       });
     }
 
-    const isProd = env.nodeEnv === 'production';
+    const crossSite = useCrossSiteCookie();
     res.clearCookie('token', {
       httpOnly: true,
-      sameSite: isProd ? 'none' : 'lax',
-      secure: isProd,
+      sameSite: crossSite ? 'none' : 'lax',
+      secure: crossSite,
       path: '/',
     });
 

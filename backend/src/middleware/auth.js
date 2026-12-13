@@ -11,12 +11,16 @@ export function signToken(user) {
   );
 }
 
+export function useCrossSiteCookie() {
+  return env.nodeEnv === 'production' || env.clientUrl.includes('https://');
+}
+
 export function getCookieOptions() {
-  const isProd = env.nodeEnv === 'production';
+  const crossSite = useCrossSiteCookie();
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: crossSite,
+    sameSite: crossSite ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   };
@@ -28,6 +32,10 @@ export async function protect(req, res, next) {
 
     if (!token && req.headers.authorization?.startsWith('Bearer ')) {
       token = req.headers.authorization.split(' ')[1];
+    }
+
+    if (!token && req.baseUrl === '/api/events' && typeof req.query?.token === 'string') {
+      token = req.query.token;
     }
 
     if (!token) {

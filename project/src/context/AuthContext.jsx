@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '@/api/client';
+import { api, setAuthToken } from '@/api/client';
 
 const AuthContext = createContext(null);
 
@@ -33,7 +33,10 @@ export function AuthProvider({ children }) {
   }, [refreshMe]);
 
   useEffect(() => {
-    const onUnauthorized = () => setUser(null);
+    const onUnauthorized = () => {
+      setAuthToken(null);
+      setUser(null);
+    };
     window.addEventListener('chronogate:unauthorized', onUnauthorized);
     return () => window.removeEventListener('chronogate:unauthorized', onUnauthorized);
   }, []);
@@ -41,6 +44,7 @@ export function AuthProvider({ children }) {
   const login = async (identifier, password) => {
     try {
       const data = await api.post('/api/auth/login', { identifier, password });
+      setAuthToken(data.token || null);
       setUser(data.user);
       syncServerOffset(data.serverTime);
       return { ok: true, user: data.user };
@@ -65,6 +69,7 @@ export function AuthProvider({ children }) {
     } catch {
       // clear local auth state even if network fails
     } finally {
+      setAuthToken(null);
       setUser(null);
     }
   };

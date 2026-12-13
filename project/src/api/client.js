@@ -1,12 +1,40 @@
 export const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
+const TOKEN_STORAGE_KEY = 'chronogate_session_token';
+let memoryToken = null;
+
+export function getAuthToken() {
+  if (memoryToken) return memoryToken;
+  try {
+    memoryToken = window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    return memoryToken;
+  } catch {
+    return null;
+  }
+}
+
+export function setAuthToken(token) {
+  memoryToken = token || null;
+  try {
+    if (token) {
+      window.sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+}
+
 async function request(path, options = {}) {
   const { method = 'GET', body, headers = {} } = options;
+  const token = getAuthToken();
   const init = {
     method,
     credentials: 'include',
     headers: {
       ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
