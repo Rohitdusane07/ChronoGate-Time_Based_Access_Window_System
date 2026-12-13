@@ -178,8 +178,8 @@ All data persists in MongoDB via Mongoose schemas (`backend/src/models/`):
 
 ### 2. Clone the Repository
 ```powershell
-git clone https://github.com/<your-username>/ChronoGate.git
-cd ChronoGate
+git clone https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System.git
+cd ChronoGate-Time_Based_Access_Window_System
 ```
 
 ### 3. Configure Backend Environment Variables
@@ -228,11 +228,30 @@ On first startup against an empty database, the backend initializes the default 
 
 ---
 
+## Repository Branches
+
+| Branch | Purpose |
+|---|---|
+| `main` | Complete merged full-stack application (Render & Vercel deploy source) |
+| `feature/backend-core-models` | Express server, config, Mongoose models, auth/RBAC/validation middleware |
+| `feature/auth-rbac` | JWT cookie auth, bcrypt hashing, user/admin login, public `USER`-only signup, route guards |
+| `feature/access-window-engine` | Server-time window evaluation, instant revocation, live countdown, protected resources |
+| `feature/realtime-audit-dashboards` | SSE (`/api/events`) real-time sync, Admin & User dashboards, logs, history, notifications |
+| `feature/cybersecurity-ui-theme` | `#020617` midnight-blue & light themes, holographic shield centerpiece, 4-sided card border animation, LinkedIn footer |
+| `chore/vscode-dev-setup` | Root `.gitignore`, `.vscode/tasks.json`, Vite proxy, `vercel.json`, and default Admin seed |
+
+---
+
 ## Live Frontend and Backend Links
 
+- **GitHub Repository**: [https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System](https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System)
 - **Local Frontend (React + Vite)**: `http://127.0.0.1:5173/` (or `http://localhost:5173/`)
 - **Local Backend API (Express)**: `http://localhost:5000/`
 - **Backend Health Check**: `http://localhost:5000/api/health`
+
+### Production Deployment (Render + Vercel)
+- **Backend (Render)**: Root Directory `backend`, Build `npm install`, Start `npm start`, Environment Variables `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL`, `NODE_ENV=production`.
+- **Frontend (Vercel)**: Root Directory `project` (uses `project/vercel.json` for SPA routing), Build `npm run build`, Output `dist`, Environment Variable `VITE_API_URL=<your-render-url>`.
 
 ---
 
