@@ -1,115 +1,3 @@
-Step 0 — Initialize Git on main
-powershell
-cd D:\Downloads\ChronoGate
-git init -b main
-git add .gitignore README.md
-git commit -m "chore: add root gitignore and project README"
-Branch 1 — feature/backend-core-models
-
-(Express server, MongoDB connection, middleware, Mongoose schemas)
-
-powershell
-git checkout -b feature/backend-core-models
-git add backend/package.json backend/package-lock.json backend/.env.example backend/.gitignore backend/src/server.js backend/src/app.js backend/src/config backend/src/models backend/src/middleware backend/src/utils
-git commit -m "feat: add express server, middleware, and mongoose models"
-git checkout main
-git merge --no-ff feature/backend-core-models
-Branch 2 — feature/auth-rbac
-
-(JWT cookie auth, bcrypt hashing, Admin/User login, registration, route guards)
-
-powershell
-git checkout -b feature/auth-rbac
-git add backend/src/controllers/authController.js backend/src/controllers/userController.js backend/src/routes/authRoutes.js backend/src/routes/userRoutes.js project/package.json project/package-lock.json project/index.html project/src/main.jsx project/src/App.jsx project/src/api/client.js project/src/context/AuthContext.jsx project/src/context/ToastContext.jsx project/src/routes/guards.jsx project/src/pages/auth
-git commit -m "feat: implement JWT auth, bcrypt, RBAC, and auth pages"
-git checkout main
-git merge --no-ff feature/auth-rbac
-Branch 3 — feature/access-window-engine
-
-(Server-time window validation, instant revocation, live countdown, protected resources)
-
-powershell
-git checkout -b feature/access-window-engine
-git add backend/src/services/accessService.js backend/src/controllers/accessController.js backend/src/controllers/resourceController.js backend/src/routes/accessRoutes.js backend/src/routes/resourceRoutes.js project/src/hooks/useNow.js project/src/utils/helpers.js project/src/components/modals project/src/components/dashboard project/src/pages/user/MyAccess.jsx project/src/pages/admin/AccessWindows.jsx
-git commit -m "feat: implement time-window engine, instant revocation, and protected resources"
-git checkout main
-git merge --no-ff feature/access-window-engine
-Branch 4 — feature/realtime-audit-dashboards
-
-(SSE real-time updates, User & Admin dashboards, logs, history, notifications)
-
-powershell
-git checkout -b feature/realtime-audit-dashboards
-git add backend/src/services/auditService.js backend/src/services/realtimeService.js backend/src/controllers/dashboardController.js backend/src/controllers/logController.js backend/src/controllers/historyController.js backend/src/controllers/notificationController.js backend/src/routes/dashboardRoutes.js backend/src/routes/logRoutes.js backend/src/routes/historyRoutes.js backend/src/routes/notificationRoutes.js backend/src/routes/eventRoutes.js project/src/context/AppDataContext.jsx project/src/components/charts project/src/components/common/ConfirmDialog.jsx project/src/components/common/EmptyState.jsx project/src/components/common/Pagination.jsx project/src/components/common/StatCard.jsx project/src/components/common/StatusBadge.jsx project/src/components/common/Modal.jsx project/src/pages/admin/AdminDashboard.jsx project/src/pages/admin/UserManagement.jsx project/src/pages/admin/AccessLogs.jsx project/src/pages/user/UserDashboard.jsx project/src/pages/user/AccessHistory.jsx project/src/pages/user/Notifications.jsx project/src/pages/user/Settings.jsx
-git commit -m "feat: add SSE real-time sync, dashboards, audit logs, and history"
-git checkout main
-git merge --no-ff feature/realtime-audit-dashboards
-Branch 5 — feature/cybersecurity-ui-theme
-
-(Midnight-blue #020617 dark theme, light theme, shield visual, 4-sided border animation, LinkedIn footer)
-
-powershell
-git checkout -b feature/cybersecurity-ui-theme
-git add project/public/chronogate.svg project/src/context/ThemeContext.jsx project/src/utils/storage.js project/src/styles project/src/components/auth/CyberShieldVisual.jsx project/src/components/common/Logo.jsx project/src/components/common/DeveloperFooter.jsx project/src/components/layout
-git commit -m "style: add midnight-blue cybersecurity theme, border animations, and footer"
-git checkout main
-git merge --no-ff feature/cybersecurity-ui-theme
-Branch 6 — chore/vscode-dev-setup
-
-(VS Code launch tasks, Vite API proxy, frontend .gitignore, default admin initializer)
-
-powershell
-git checkout -b chore/vscode-dev-setup
-git add .vscode/tasks.json project/.gitignore project/vite.config.js backend/src/seed
-git commit -m "chore: add vscode tasks, vite proxy, and admin seed setup"
-git checkout main
-git merge --no-ff chore/vscode-dev-setup
-Step 7 — Connect GitHub & Push All Branches
-
-Replace <your-username> with your GitHub username:
-
-powershell
-git remote add origin https://github.com/<your-username>/ChronoGate.git
-git push -u origin --all
-Quick Safety Check Before Pushing
-
-Run this to confirm backend/.env and node_modules/ are not staged:
-
-powershell
-git status
-git branch -a
-
-
-
-
-
-
-JWT_SECRET field):
-  
-powershell
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # ChronoGate — Smart Time-Based Access Control
 
 ## Project Overview
@@ -290,8 +178,8 @@ All data persists in MongoDB via Mongoose schemas (`backend/src/models/`):
 
 ### 2. Clone the Repository
 ```powershell
-git clone https://github.com/<your-username>/ChronoGate.git
-cd ChronoGate
+git clone https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System.git
+cd ChronoGate-Time_Based_Access_Window_System
 ```
 
 ### 3. Configure Backend Environment Variables
@@ -340,13 +228,32 @@ On first startup against an empty database, the backend initializes the default 
 
 ---
 
+## Repository Branches
+
+| Branch | Purpose |
+|---|---|
+| `main` | Complete merged full-stack application (Render & Vercel deploy source) |
+| `feature/backend-core-models` | Express server, config, Mongoose models, auth/RBAC/validation middleware |
+| `feature/auth-rbac` | JWT cookie auth, bcrypt hashing, user/admin login, public `USER`-only signup, route guards |
+| `feature/access-window-engine` | Server-time window evaluation, instant revocation, live countdown, protected resources |
+| `feature/realtime-audit-dashboards` | SSE (`/api/events`) real-time sync, Admin & User dashboards, logs, history, notifications |
+| `feature/cybersecurity-ui-theme` | `#020617` midnight-blue & light themes, holographic shield centerpiece, 4-sided card border animation, LinkedIn footer |
+| `chore/vscode-dev-setup` | Root `.gitignore`, `.vscode/tasks.json`, Vite proxy, `vercel.json`, and default Admin seed |
+
+---
+
 ## Live Frontend and Backend Links
 
+- **Live Frontend (Vercel)**: [https://chronogate-zeta.vercel.app](https://chronogate-zeta.vercel.app)
+- **Live Backend API (Render)**: [https://chronogate-time-based-access-window.onrender.com](https://chronogate-time-based-access-window.onrender.com)
+- **Live Backend Health Check**: [https://chronogate-time-based-access-window.onrender.com/api/health](https://chronogate-time-based-access-window.onrender.com/api/health)
+- **GitHub Repository**: [https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System](https://github.com/Rohitdusane07/ChronoGate-Time_Based_Access_Window_System)
 - **Local Frontend (React + Vite)**: `http://127.0.0.1:5173/` (or `http://localhost:5173/`)
 - **Local Backend API (Express)**: `http://localhost:5000/`
-- **Backend Health Check**: `http://localhost:5000/api/health`
 
-*(If deployed to hosting platforms such as Vercel/Netlify for the frontend and Render/Railway for the backend, replace the URLs above with your live deployment links and update `CLIENT_URL` in `backend/.env` and `VITE_API_URL` in `project/`.)*
+### Production Deployment (Render + Vercel)
+- **Backend (Render)**: Root Directory `backend`, Build `npm install`, Start `npm start`, Environment Variables `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://chronogate-zeta.vercel.app`, `NODE_ENV=production`.
+- **Frontend (Vercel)**: Root Directory `project` (uses `project/vercel.json` for SPA routing), Build `npm run build`, Output `dist`, Environment Variable `VITE_API_URL=https://chronogate-time-based-access-window.onrender.com`.
 
 ---
 
