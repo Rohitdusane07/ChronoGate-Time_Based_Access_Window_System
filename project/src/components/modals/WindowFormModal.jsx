@@ -57,7 +57,8 @@ export default function WindowFormModal({ open, onClose, window: editWindow, def
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = async () => {
+  const submit = async (e) => {
+    if (e?.preventDefault) e.preventDefault();
     const errs = {};
     if (!form.userId) errs.userId = 'Please select a user.';
     if (!form.startDate || !form.startTime) errs.start = 'Start date and time are required.';
@@ -93,13 +94,14 @@ export default function WindowFormModal({ open, onClose, window: editWindow, def
       wide
       footer={
         <>
-          <button className="btn btn-outline" onClick={onClose} disabled={submitting}>Cancel</button>
-          <button className="btn btn-primary" onClick={submit} disabled={submitting}>
+          <button type="button" className="btn btn-outline" onClick={onClose} disabled={submitting}>Cancel</button>
+          <button type="submit" form="window-form" className="btn btn-primary" disabled={submitting}>
             <Save size={15} /> {submitting ? 'Saving…' : editWindow ? 'Save changes' : 'Save access window'}
           </button>
         </>
       }
     >
+      <form id="window-form" onSubmit={submit} noValidate>
       {errors.submit && (
         <div style={{ background: 'var(--danger-soft)', color: 'var(--danger)', padding: '10px 12px', borderRadius: 8, fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
           {errors.submit}
@@ -159,6 +161,7 @@ export default function WindowFormModal({ open, onClose, window: editWindow, def
         />
         {errors.reason && <span className="error-text">{errors.reason}</span>}
       </div>
+      </form>
     </Modal>
   );
 }

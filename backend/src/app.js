@@ -3,7 +3,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env.js';
+import { swaggerSpec } from './config/swagger.js';
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import accessRoutes from './routes/accessRoutes.js';
@@ -52,6 +54,19 @@ app.use(cookieParser());
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'chronogate-backend', serverTime: Date.now() });
 });
+
+app.get('/api-docs.json', (req, res) => {
+  res.json(swaggerSpec);
+});
+app.use(
+  '/api-docs',
+  (req, res, next) => {
+    res.removeHeader('Content-Security-Policy');
+    next();
+  },
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, { customSiteTitle: 'ChronoGate API Docs' })
+);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
